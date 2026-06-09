@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我 - Tuto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-toggle.js"></script>
+</head>
+<body class="gradient-bg">
+  <canvas id="particles-canvas"></canvas>
+  <div class="cursor-glow"></div>
+
+  <div class="content-layer">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">Tuto</a>
+        <div class="nav-links">
+          <a href="index.html">首页</a>
+          <a href="about.html" class="active">关于我</a>
+          <a href="projects.html">项目展示</a>
+          <a href="contact.html">联系方式</a>
+          <button class="theme-toggle" aria-label="切换主题">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 个人介绍 -->
+    <section class="section" style="padding-top: 120px;">
+      <div class="container">
+        <div class="about-intro" data-animate="fade-up">
+          <div class="about-avatar avatar-glow">
+            <img src="头像.jpg" alt="Tuto">
+          </div>
+          <div class="about-info">
+            <h2>你好，我是 <span class="gradient-text">Tuto</span></h2>
+            <p>一名充满热情的 AI 应用开发者，专注于将大模型能力落地为真实产品。大一大二深耕 Java 后端开发，从 Spring Boot 到微服务架构打下坚实基础；大二大三转向 AI 应用开发，从 RAG 知识库到 ReAct 智能体，紧跟技术前沿持续进化。</p>
+            <p>我相信技术的价值在于解决真实问题。从电商后台的性能优化到制造业 AI 知识助手的行业落地，每个项目都追求工程深度与实用价值的统一。</p>
+            <p>在开发之余，我喜欢通过 Claude 辅助学习、在 QQ 音乐陪伴下编码、以及参与开源社区。持续学习、持续构建，是我一直以来的节奏。</p>
+            <div style="display: flex; gap: 12px; margin-top: 16px;">
+              <a href="https://github.com/Tuto-ctt" target="_blank" rel="noopener" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="mailto:3187909404@qq.com" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                发邮件
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能展示 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>技能 <span class="gradient-text">展示</span></h2>
+          <p>我在不同领域的技术能力</p>
+        </div>
+        <div class="skills-grid">
+          <!-- AI/ML -->
+          <div class="card card-3d skill-card" data-animate="fade-up" data-delay="100">
+            <div class="skill-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>AI / 机器学习</h3>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">Spring AI / LangChain4j</span>
+                <span class="skill-item-level">90%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">RAG 系统构建</span>
+                <span class="skill-item-level">85%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">Agent / MCP 协议</span>
+                <span class="skill-item-level">80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">通义千问 / DashScope</span>
+                <span class="skill-item-level">85%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">Prompt 提示词工程</span>
+                <span class="skill-item-level">85%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">Agent 与工具调用</span>
+                <span class="skill-item-level">80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">Transformer 架构</span>
+                <span class="skill-item-level">75%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="75%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">大模型微调与对齐</span>
+                <span class="skill-item-level">70%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="70%"></div></div>
+            </div>
+          </div>
+
+          <!-- 前端 -->
+          <div class="card card-3d skill-card" data-animate="fade-up" data-delay="200">
+            <div class="skill-card-icon" style="background: rgba(236, 72, 153, 0.1); color: var(--accent-pink);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>前端开发</h3>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">JavaScript / TypeScript</span>
+                <span class="skill-item-level">85%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">React</span>
+                <span class="skill-item-level">80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">HTML / CSS</span>
+                <span class="skill-item-level">90%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">响应式设计</span>
+                <span class="skill-item-level">85%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+            </div>
+          </div>
+
+          <!-- 后端 -->
+          <div class="card card-3d skill-card" data-animate="fade-up" data-delay="300">
+            <div class="skill-card-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--accent-gold);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <h3>后端开发</h3>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">Java / Spring Boot</span>
+                <span class="skill-item-level">90%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">Spring AI / LangChain4j</span>
+                <span class="skill-item-level">85%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">Redis / RabbitMQ</span>
+                <span class="skill-item-level">80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span class="skill-item-name">MySQL / PostgreSQL</span>
+                <span class="skill-item-level">80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 兴趣爱好 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>兴趣 <span class="gradient-text">爱好</span></h2>
+          <p>工作之外，这些是我热爱的事情</p>
+        </div>
+        <div class="hobbies-grid">
+          <div class="card card-gradient-border hobby-card" data-animate="scale-in" data-delay="100" style="overflow: hidden;">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=basketball%20on%20court%2C%20orange%20ball%20and%20hoop%2C%20dynamic%20sports%20atmosphere%2C%20warm%20lighting%2C%20minimalist%20style&image_size=square" alt="篮球" style="width:100%;height:120px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:12px;">
+            <h4>篮球</h4>
+            <p>球场上的快乐与团队精神</p>
+          </div>
+          <div class="card card-gradient-border hobby-card" data-animate="scale-in" data-delay="200" style="overflow: hidden;">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fitness%20gym%20workout%2C%20dumbbells%20and%20weights%2C%20modern%20gym%20environment%2C%20energetic%20atmosphere%2C%20cool%20blue%20lighting%2C%20minimalist%20style&image_size=square" alt="健身" style="width:100%;height:120px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:12px;">
+            <h4>健身</h4>
+            <p>强健体魄，保持精力充沛</p>
+          </div>
+          <div class="card card-gradient-border hobby-card" data-animate="scale-in" data-delay="300">
+            <div class="hobby-icon" style="background: rgba(204,120,50,0.1); color: #cc7832;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 11.7c-.3-.5-.8-.8-1.3-.8-.3 0-.5.1-.7.2-.4.3-.6.7-.6 1.2 0 .3.1.6.3.8.3.4.7.6 1.2.6.3 0 .5-.1.7-.2.5-.3.7-.8.7-1.3 0-.2 0-.3-.1-.5h-.2zm-5.1-4.2c-.3-.5-.8-.8-1.4-.8-.3 0-.5.1-.7.2-.5.3-.7.8-.7 1.3 0 .3.1.5.2.7.3.5.8.7 1.3.7.3 0 .5-.1.7-.2.5-.3.7-.8.7-1.3.1-.2 0-.4-.1-.6zm-5.2 0c-.3-.5-.8-.8-1.4-.8-.3 0-.5.1-.7.2-.5.3-.7.8-.7 1.3 0 .3.1.5.2.7.3.5.8.7 1.3.7.3 0 .5-.1.7-.2.5-.3.7-.8.7-1.3.1-.2 0-.4-.1-.6zM12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm5.2-9.5c.1.3.1.6.1.9 0 1.5-1.2 2.7-2.7 2.7-.5 0-1-.2-1.4-.5l-2.5 1.3c-.1.8-.8 1.4-1.6 1.4-1 0-1.7-.8-1.7-1.7 0-.8.5-1.4 1.2-1.6l.3-2.8c-.7-.4-1.2-1.1-1.2-2 0-1.2 1-2.2 2.2-2.2.5 0 1 .2 1.4.5l2.5-1.3c.1-.8.8-1.4 1.6-1.4 1 0 1.7.8 1.7 1.7 0 .8-.5 1.4-1.2 1.6l-.3 2.8c.5.3.9.7 1.1 1.2h.5z"/></svg>
+            </div>
+            <h4>Claude</h4>
+            <p>AI 辅助阅读与学习</p>
+          </div>
+          <a href="https://y.qq.com" target="_blank" rel="noopener" class="card card-gradient-border hobby-card" data-animate="scale-in" data-delay="400" style="text-decoration:none;color:inherit;">
+            <div class="hobby-icon" style="background: rgba(49,194,124,0.1); color: #31c27c;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 13.2c-.2.3-.5.5-.8.6-.3.1-.7.1-1 0-1.2-.5-2.4-.7-3.6-.7-1.2 0-2.4.2-3.6.7-.3.1-.7.1-1 0-.3-.1-.6-.3-.8-.6-.3-.5-.2-1.1.3-1.4.2-.1.4-.2.6-.2 1.5-.6 3-.9 4.5-.9s3 .3 4.5.9c.5.2.8.8.5 1.3 0 .1-.1.2-.2.3h.6zm1.2-3.1c-.3.4-.7.7-1.2.7-.3 0-.5-.1-.8-.2-1.5-.7-3.1-1-4.7-1s-3.2.3-4.7 1c-.6.3-1.3 0-1.5-.6-.3-.6 0-1.3.6-1.5 1.8-.8 3.7-1.2 5.6-1.2s3.8.4 5.6 1.2c.5.2.8.8.6 1.4-.1.1-.2.2-.3.3l-.2-.1z"/></svg>
+            </div>
+            <h4>QQ音乐</h4>
+            <p>编程时的最佳伴侣</p>
+          </a>
+          <div class="card card-gradient-border hobby-card" data-animate="scale-in" data-delay="500">
+            <div class="hobby-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h4>开源</h4>
+            <p>参与和贡献开源项目</p>
+          </div>
+          <div class="card card-gradient-border hobby-card" data-animate="scale-in" data-delay="500">
+            <div class="hobby-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <h4>咖啡</h4>
+            <p>灵感来源之一</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 时间线 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>成长 <span class="gradient-text">历程</span></h2>
+          <p>我的学习与成长之路</p>
+        </div>
+        <div style="max-width: 700px; margin: 0 auto;">
+          <div class="timeline">
+            <div class="timeline-item" data-animate="slide-in-left" data-delay="100">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2023</div>
+              <div class="timeline-title">阶段 1：夯实根基 | 电商后台管理系统</div>
+              <p class="timeline-desc">作为首个实战项目，从零搭建了基于 Spring Boot 的企业级电商后台系统，完整实现用户、商品、订单、权限四大核心模块。熟练掌握 Spring Security 权限控制、Redis 缓存优化、RabbitMQ 异步解耦等后端核心技术，理解了高并发场景下的性能调优思路，筑牢了传统 Java 后端开发的基础。</p>
+            </div>
+            <div class="timeline-item" data-animate="slide-in-left" data-delay="200">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2024 上半年</div>
+              <div class="timeline-title">阶段 2：跨界探索 | AI 编程小助手</div>
+              <p class="timeline-desc">跳出传统业务开发，尝试 Java 与大模型结合的 AI 应用开发。基于 LangChain4j + 阿里云通义千问，实现了智能对话、面试题检索、SSE 流式响应等功能。首次接触大模型调用、Function Calling、对话记忆、安全护栏等 AI 基础能力，打通了「后端服务 + 大模型」的开发链路，开启了 AI 应用的学习之路。</p>
+            </div>
+            <div class="timeline-item" data-animate="slide-in-left" data-delay="300">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2024 下半年</div>
+              <div class="timeline-title">阶段 3：架构进阶 | TechCommunity 技术社区平台</div>
+              <p class="timeline-desc">转向大型分布式微服务项目，采用 Spring Cloud Alibaba + DDD 领域驱动设计拆分业务模块，集成 Elasticsearch、RocketMQ、多级缓存等分布式组件。实践了微服务治理、分布式事务、全文检索、RAG 基础问答等复杂架构设计，学会了大型项目的服务拆分、流量治理与运维部署，架构思维得到全面提升。</p>
+            </div>
+            <div class="timeline-item" data-animate="slide-in-left" data-delay="400">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2025 - 至今</div>
+              <div class="timeline-title">阶段 4：深耕落地 | 制造业 AI 知识助手</div>
+              <p class="timeline-desc">聚焦垂直行业工业 AI 场景，基于 Spring AI 深度优化 RAG 知识库、自研 ReAct 智能体、对接 MCP 工具协议与向量数据库。针对制造业文档解析、多步工具调用、多模型路由等痛点做专项优化，解决了 AI 幻觉、Agent 死循环、检索精度低等工程问题。目前已具备行业级 AI 解决方案的设计、开发与落地能力。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-text">&copy; 2026 Tuto. 用热爱构建每一行代码</p>
+        <div class="footer-links">
+          <a href="https://github.com/Tuto-ctt" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:3187909404@qq.com">邮箱</a>
+          <a href="contact.html">联系我</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll-animations.js"></script>
+  <script src="js/card-3d.js"></script>
+<button class="back-to-top" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+</body>
+</html>

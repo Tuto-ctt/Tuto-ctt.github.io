@@ -1,0 +1,272 @@
+/* ========== 流动渐变背景 ========== */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-bg {
+  background: linear-gradient(-45deg, #e0e7ff, #fce7f3, #fef3c7, #dbeafe, #ede9fe);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* ========== 滚动动画 ========== */
+[data-animate] {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-animate="fade-up"] {
+  transform: translateY(40px);
+}
+
+[data-animate="fade-up"].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-animate="scale-in"] {
+  transform: scale(0.9);
+}
+
+[data-animate="scale-in"].is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+[data-animate="slide-left"] {
+  transform: translateX(-40px);
+}
+
+[data-animate="slide-left"].is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-animate="slide-right"] {
+  transform: translateX(40px);
+}
+
+[data-animate="slide-right"].is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 延迟类 */
+[data-delay="100"] { transition-delay: 0.1s; }
+[data-delay="200"] { transition-delay: 0.2s; }
+[data-delay="300"] { transition-delay: 0.3s; }
+[data-delay="400"] { transition-delay: 0.4s; }
+[data-delay="500"] { transition-delay: 0.5s; }
+
+/* ========== 3D 卡片效果 ========== */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease, box-shadow 0.3s ease;
+}
+
+.card-3d:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.card-3d .card-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,0.15) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-3d:hover .card-shine {
+  opacity: 1;
+}
+
+/* ========== Hero 动画 ========== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(99,102,241,0.2); }
+  50% { box-shadow: 0 0 40px rgba(99,102,241,0.4); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ========== 渐变边框动画 ========== */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-rotate {
+  0% { --border-angle: 0deg; }
+  100% { --border-angle: 360deg; }
+}
+
+.card-3d:hover {
+  border: 2px solid transparent;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-image:
+    linear-gradient(var(--bg-card), var(--bg-card)),
+    conic-gradient(from var(--border-angle), #6366f1, #ec4899, #f59e0b, #6366f1);
+  animation: border-rotate 2s linear infinite;
+}
+
+/* ========== 打字机光标 ========== */
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 100;
+  animation: cursor-blink 0.7s infinite;
+  color: var(--accent);
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* ========== 滚动提示箭头 ========== */
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-light);
+  font-size: 0.8rem;
+  animation: bounce-down 2s ease-in-out infinite;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.scroll-hint:hover {
+  color: var(--accent);
+}
+
+.scroll-hint svg {
+  opacity: 0.6;
+}
+
+/* ========== 进度条动画 ========== */
+@keyframes progress-fill {
+  from { width: 0; }
+}
+
+.progress-bar-fill {
+  animation: progress-fill 1s ease-out forwards;
+}
+
+/* ========== 标签悬浮微动 ========== */
+@keyframes wiggle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-1deg); }
+  75% { transform: translateY(-3px) rotate(1deg); }
+}
+
+.tag:hover {
+  animation: wiggle 0.4s ease;
+}
+
+/* ========== 时间线动画 ========== */
+@keyframes timeline-grow {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
+.timeline-line {
+  animation: timeline-grow 1s ease-out forwards;
+}
+
+/* ========== 页面过渡 ========== */
+.page-enter {
+  animation: page-in 0.4s ease forwards;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== 技能进度条动画 ========== */
+.skill-bar-fill {
+  width: 0;
+  transition: width 1.2s ease-out;
+}
+
+.skill-bar-fill.animated {
+  /* 宽度通过 JS 设置 */
+}
+
+/* ========== 标签入场动画 ========== */
+.tag-animate {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tag-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== 时间线入场动画 ========== */
+[data-animate="slide-in-left"] {
+  transform: translateX(-30px);
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+[data-animate="slide-in-left"].is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========== 头像呼吸光晕 ========== */
+@keyframes avatar-pulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.05); }
+}
+
+.avatar-glow::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  background: var(--gradient-main);
+  z-index: -1;
+  filter: blur(15px);
+  animation: avatar-pulse 3s ease-in-out infinite;
+}

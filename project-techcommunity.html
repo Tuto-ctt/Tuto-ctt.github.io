@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechCommunity 企业级微服务社区 - Tuto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-toggle.js"></script>
+  <style>
+    /* 项目详情页样式 */
+    .project-hero {
+      padding-top: 140px;
+      padding-bottom: 60px;
+      text-align: center;
+    }
+    .project-hero h1 {
+      margin-bottom: 16px;
+    }
+    .project-hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .project-hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* 通用段落 */
+    .detail-section {
+      padding: 60px 0;
+    }
+    .detail-section + .detail-section {
+      border-top: 1px solid var(--border-light);
+    }
+    .detail-section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .detail-section-header h2 {
+      margin-bottom: 12px;
+    }
+    .detail-section-header p {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 背景与目标 */
+    .bg-goal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .bg-goal-card {
+      padding: 28px;
+    }
+    .bg-goal-card h3 {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bg-goal-card h3 .icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* 核心流程 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+    .flow-step {
+      text-align: center;
+      padding: 28px 20px;
+      position: relative;
+    }
+    .flow-step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 auto 16px;
+    }
+    .flow-step h4 {
+      margin-bottom: 8px;
+    }
+    .flow-step p {
+      font-size: 0.85rem;
+    }
+    .flow-step::after {
+      content: '→';
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .flow-step:last-child::after {
+      display: none;
+    }
+
+    /* 关键特性 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      padding: 28px;
+    }
+    .feature-card img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+    }
+
+    /* 技术架构 */
+    .tech-stack-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .tech-stack-card {
+      padding: 28px;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .reason-list {
+      list-style: none;
+      padding: 0;
+    }
+    .reason-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .reason-list li:last-child {
+      border-bottom: none;
+    }
+    .reason-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* 深度解析 */
+    .deep-dive-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .deep-dive-card {
+      padding: 28px;
+    }
+    .deep-dive-card .challenge {
+      font-size: 0.9rem;
+      color: var(--accent-pink);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .deep-dive-card .solution {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    .code-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      overflow-x: auto;
+      margin-top: 24px;
+    }
+    .code-block pre {
+      margin: 0;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+    .code-block .keyword { color: #6366f1; }
+    .code-block .annotation { color: #ec4899; }
+    .code-block .string { color: #10b981; }
+    .code-block .comment { color: var(--text-light); }
+
+    /* 成果数据 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* 反思与未来 */
+    .reflection-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .reflection-card {
+      padding: 28px;
+      text-align: center;
+    }
+    .reflection-card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.3rem;
+      color: var(--accent-gold);
+    }
+    .reflection-card h4 {
+      margin-bottom: 8px;
+    }
+    .reflection-card p {
+      font-size: 0.85rem;
+    }
+
+    /* 行动号召 */
+    .cta-section {
+      text-align: center;
+      padding: 60px 0;
+    }
+    .cta-section h2 {
+      margin-bottom: 12px;
+    }
+    .cta-section .cta-desc {
+      max-width: 500px;
+      margin: 0 auto 32px;
+      color: var(--text-secondary);
+    }
+    .cta-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .cta-contact {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .cta-contact-item a {
+      color: var(--accent);
+      transition: var(--transition-fast);
+    }
+    .cta-contact-item a:hover {
+      color: var(--accent-pink);
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .bg-goal-grid,
+      .features-grid,
+      .tech-stack-grid,
+      .deep-dive-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-steps {
+        grid-template-columns: 1fr;
+      }
+      .flow-step::after {
+        display: none;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reflection-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="gradient-bg">
+  <canvas id="particles-canvas"></canvas>
+  <div class="cursor-glow"></div>
+
+  <div class="content-layer">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">Tuto</a>
+        <div class="nav-links">
+          <a href="index.html">首页</a>
+          <a href="about.html">关于我</a>
+          <a href="projects.html" class="active">项目展示</a>
+          <a href="contact.html">联系方式</a>
+          <button class="theme-toggle" aria-label="切换主题">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 第1节：标题 + 简介 + 按钮 -->
+    <section class="project-hero" data-animate="fade-up">
+      <div class="container">
+        <h1>TechCommunity <span class="gradient-text">企业级微服务社区</span></h1>
+        <p class="subtitle">面向技术人员的智能内容社区平台，集成 AI 智能能力的企业级微服务架构实战</p>
+        <div class="project-hero-buttons">
+          <a href="projects.html" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回项目列表
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第2节：项目背景与目标 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>项目 <span class="gradient-text">背景与目标</span></h2>
+        </div>
+        <div class="bg-goal-grid">
+          <div class="card bg-goal-card">
+            <h3>
+              <span class="icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+              项目背景
+            </h3>
+            <p>技术社区平台缺乏智能化能力，传统内容社区仅提供基础的内容发布和浏览功能，无法满足技术人员的深层次需求。内容审核依赖人工，热点发现滞后，缺乏智能推荐和辅助创作等 AI 能力。</p>
+          </div>
+          <div class="card bg-goal-card">
+            <h3>
+              <span class="icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              项目目标
+            </h3>
+            <p>构建集 AI 智能问答、内容审核、辅助创作为一体的企业级技术社区平台，通过微服务架构实现高可用、高并发、可扩展的技术社区系统。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第3节：核心流程 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>核心 <span class="gradient-text">流程</span></h2>
+          <p>从内容发布到智能推送的完整链路</p>
+        </div>
+        <div class="flow-steps">
+          <div class="card flow-step">
+            <div class="flow-step-number">1</div>
+            <h4>用户发布内容</h4>
+            <p>作者撰写并提交技术文章或讨论帖</p>
+          </div>
+          <div class="card flow-step">
+            <div class="flow-step-number">2</div>
+            <h4>AI 内容审核</h4>
+            <p>智能审核内容合规性与质量评分</p>
+          </div>
+          <div class="card flow-step">
+            <div class="flow-step-number">3</div>
+            <h4>热点计算排行</h4>
+            <p>实时计算内容热度并生成排行榜</p>
+          </div>
+          <div class="card flow-step">
+            <div class="flow-step-number">4</div>
+            <h4>智能推荐推送</h4>
+            <p>基于兴趣画像个性化推送优质内容</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第4节：关键特性 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>关键 <span class="gradient-text">特性</span></h2>
+          <p>四大核心模块，覆盖社区全场景</p>
+        </div>
+        <div class="features-grid">
+          <div class="card feature-card">
+            <img src="assets/projects/techcommunity-1.jpg" alt="用户系统">
+            <h3>用户系统</h3>
+            <p>注册登录、关注系统、Sa-Token 认证，支持多端会话管理与权限控制。</p>
+          </div>
+          <div class="card feature-card">
+            <img src="assets/projects/techcommunity-2.jpg" alt="内容系统">
+            <h3>内容系统</h3>
+            <p>文章发布、评论互动、全文检索，基于 Elasticsearch 实现毫秒级搜索响应。</p>
+          </div>
+          <div class="card feature-card">
+            <img src="assets/projects/techcommunity-3.jpg" alt="热点系统">
+            <h3>热点系统</h3>
+            <p>实时热度排行、WebSocket 推送，牛顿冷却定律驱动热度衰减计算。</p>
+          </div>
+          <div class="card feature-card">
+            <img src="assets/projects/techcommunity-4.jpg" alt="AI 助手">
+            <h3>AI 助手</h3>
+            <p>智能问答、内容审核、辅助创作，集成大语言模型提供多维度 AI 能力。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第5节：技术架构 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>技术 <span class="gradient-text">架构</span></h2>
+          <p>企业级微服务技术栈与选型理由</p>
+        </div>
+        <div class="tech-stack-grid">
+          <div class="card tech-stack-card">
+            <h3 style="margin-bottom: 16px;">技术栈</h3>
+            <div class="tech-tags">
+              <span class="tag">Spring Boot 3.2.5</span>
+              <span class="tag">Spring Cloud Alibaba 2023.0.1.0</span>
+              <span class="tag">MySQL 8.0</span>
+              <span class="tag">Redis 7.x</span>
+              <span class="tag">RocketMQ 5.x</span>
+              <span class="tag">Elasticsearch 8.12.2</span>
+              <span class="tag">Milvus 2.4.1</span>
+              <span class="tag">Sa-Token 1.37.0</span>
+              <span class="tag">Seata 2.0.0</span>
+              <span class="tag">Sentinel 1.8.6</span>
+            </div>
+          </div>
+          <div class="card tech-stack-card">
+            <h3 style="margin-bottom: 16px;">选型理由</h3>
+            <ul class="reason-list">
+              <li>Spring Cloud Alibaba 一站式微服务方案，生态完善、社区活跃</li>
+              <li>RocketMQ 事务消息保障分布式场景下数据最终一致性</li>
+              <li>Elasticsearch 全文检索，支持中文分词与聚合分析</li>
+              <li>Milvus 向量检索，支撑 AI 语义搜索与相似度推荐</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第6节：深度解析 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>深度解析 — <span class="gradient-text">分布式事务与缓存三高</span></h2>
+        </div>
+        <div class="deep-dive-grid">
+          <div class="card deep-dive-card">
+            <p class="challenge">挑战 1：微服务间数据一致性难以保障</p>
+            <p class="solution">方案：Seata AT 模式（零侵入）+ TCC 模式（高一致性场景），通过全局事务协调保障跨服务数据一致性。</p>
+          </div>
+          <div class="card deep-dive-card">
+            <p class="challenge">挑战 2：缓存穿透、击穿、雪崩</p>
+            <p class="solution">方案：布隆过滤器防穿透、分布式锁防击穿、随机过期时间防雪崩，构建多级缓存防护体系。</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <pre><span class="annotation">@GlobalTransactional</span>
+<span class="keyword">public void</span> <span class="keyword">publishArticle</span>(ArticleDTO dto) {
+    articleService.save(dto);
+    searchService.syncIndex(dto);
+    messageService.notifyFollowers(dto.getAuthorId());
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第7节：成果数据 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>成果 <span class="gradient-text">数据</span></h2>
+        </div>
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="stat-value">8</div>
+            <div class="stat-label">微服务模块</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div class="stat-value">100万+</div>
+            <div class="stat-label">布隆过滤器容量</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="stat-value">多级</div>
+            <div class="stat-label">缓存架构</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div class="stat-value">完善</div>
+            <div class="stat-label">监控告警体系</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第8节：反思与未来优化 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>反思与 <span class="gradient-text">未来优化</span></h2>
+        </div>
+        <div class="reflection-list">
+          <div class="card reflection-card">
+            <div class="icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h4>深化 SAGA 模式</h4>
+            <p>可深化 SAGA 模式应用场景，在长事务流程中替代 TCC 降低实现复杂度。</p>
+          </div>
+          <div class="card reflection-card">
+            <div class="icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <h4>AI Prompt 灰度发布</h4>
+            <p>可优化 AI Prompt 模板灰度发布，实现 A/B 测试与效果量化评估。</p>
+          </div>
+          <div class="card reflection-card">
+            <div class="icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <h4>Kubernetes 自动扩缩容</h4>
+            <p>可引入 Kubernetes 自动扩缩容，应对突发流量实现弹性伸缩。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第9节：行动号召 + 联系方式 -->
+    <section class="detail-section cta-section" data-animate="fade-up">
+      <div class="container">
+        <h2>一起 <span class="gradient-text">交流技术</span></h2>
+        <p class="cta-desc">如果你对这个项目感兴趣，或者想探讨微服务架构与 AI 集成的技术方案，欢迎联系我。</p>
+        <div class="cta-links">
+          <a href="projects.html" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回项目列表
+          </a>
+        </div>
+        <div class="cta-contact">
+          <div class="cta-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub：<a href="https://github.com/Tuto-ctt" target="_blank" rel="noopener">Tuto-ctt</a>
+          </div>
+          <div class="cta-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            邮箱：<a href="mailto:3187909404@qq.com">3187909404@qq.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-text">&copy; 2026 Tuto. 用热爱构建每一行代码</p>
+        <div class="footer-links">
+          <a href="https://github.com/Tuto-ctt" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:3187909404@qq.com">邮箱</a>
+          <a href="contact.html">联系我</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll-animations.js"></script>
+  <script src="js/card-3d.js"></script>
+<button class="back-to-top" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+</body>
+</html>

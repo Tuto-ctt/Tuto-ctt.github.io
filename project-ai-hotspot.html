@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent 实时热点监控 - Tuto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-toggle.js"></script>
+  <style>
+    /* 项目详情页专用样式 */
+    .project-hero {
+      padding-top: 140px;
+      padding-bottom: 60px;
+      text-align: center;
+    }
+
+    .project-hero h1 {
+      margin-bottom: 16px;
+    }
+
+    .project-hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .project-hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* 流程卡片 */
+    .flow-steps {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 160px;
+      max-width: 220px;
+      text-align: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    .flow-step-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    .flow-step h4 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .flow-step p {
+      font-size: 0.82rem;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.5rem;
+      min-width: 32px;
+      flex-shrink: 0;
+    }
+
+    /* 特性网格 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      padding: 28px;
+    }
+
+    .feature-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+    }
+
+    /* 技术栈标签组 */
+    .tech-stack-group {
+      margin-bottom: 32px;
+    }
+
+    .tech-stack-group h4 {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tag {
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: rgba(99, 102, 241, 0.08);
+      color: var(--accent);
+      border: 1.5px solid rgba(99, 102, 241, 0.15);
+      transition: var(--transition-fast);
+    }
+
+    .tech-tag:hover {
+      background: rgba(99, 102, 241, 0.15);
+      transform: translateY(-1px);
+    }
+
+    /* 选型理由 */
+    .reason-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .reason-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .reason-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .reason-item h4 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .reason-item p {
+      font-size: 0.85rem;
+    }
+
+    /* 深度解析 */
+    .deep-dive-challenge {
+      padding: 24px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--accent-pink);
+    }
+
+    .deep-dive-solution {
+      padding: 24px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .deep-dive-challenge h4,
+    .deep-dive-solution h4 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .deep-dive-challenge p,
+    .deep-dive-solution p {
+      font-size: 0.9rem;
+    }
+
+    /* 代码块 */
+    .code-block {
+      background: #1e1b4b;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin: 24px 0;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    [data-theme="dark"] .code-block {
+      background: #0d0d1a;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .code-block-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .code-block-dot:nth-child(1) { background: #ef4444; }
+    .code-block-dot:nth-child(2) { background: #f59e0b; }
+    .code-block-dot:nth-child(3) { background: #22c55e; }
+
+    .code-block pre {
+      margin: 0;
+      font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+      white-space: pre;
+    }
+
+    .code-block .keyword { color: #c084fc; }
+    .code-block .type { color: #67e8f9; }
+    .code-block .string { color: #86efac; }
+    .code-block .comment { color: #64748b; }
+    .code-block .method { color: #fbbf24; }
+    .code-block .number { color: #f97316; }
+
+    /* 结果标签 */
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 4px;
+    }
+
+    .result-badge-success {
+      background: rgba(34, 197, 94, 0.1);
+      color: #16a34a;
+      border: 1.5px solid rgba(34, 197, 94, 0.2);
+    }
+
+    [data-theme="dark"] .result-badge-success {
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.25);
+    }
+
+    /* 成果数据卡片 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .stat-card-value {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+
+    .stat-card-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-card-desc {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* 反思列表 */
+    .reflection-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .reflection-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .reflection-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: rgba(245, 158, 11, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .reflection-item h4 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .reflection-item p {
+      font-size: 0.85rem;
+    }
+
+    /* CTA 区域 */
+    .cta-section {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .cta-section h2 {
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      max-width: 500px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .flow-steps {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+
+      .flow-step {
+        max-width: 100%;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="gradient-bg">
+  <canvas id="particles-canvas"></canvas>
+  <div class="cursor-glow"></div>
+
+  <div class="content-layer">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">Tuto</a>
+        <div class="nav-links">
+          <a href="index.html">首页</a>
+          <a href="about.html">关于我</a>
+          <a href="projects.html" class="active">项目展示</a>
+          <a href="contact.html">联系方式</a>
+          <button class="theme-toggle" aria-label="切换主题">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 第1节：标题 + 简介 + 按钮 -->
+    <section class="project-hero" data-animate="fade-up">
+      <div class="container">
+        <h1>AI Agent <span class="gradient-text">实时热点监控</span></h1>
+        <p class="project-hero-subtitle">9 平台技术热点实时采集与 AI 三维分析，MCP 协议适配 AI IDE</p>
+        <div class="project-hero-buttons">
+          <a href="https://github.com/Tuto-ctt/-Tuto-ctt-ai-hotspot-monitor" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub 源码
+          </a>
+          <a href="projects.html" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回项目列表
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第2节：项目背景与目标 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>项目 <span class="gradient-text">背景与目标</span></h2>
+        </div>
+        <div class="features-grid">
+          <div class="card card-3d deep-dive-challenge" data-animate="fade-up" data-delay="100">
+            <h4>📋 背景</h4>
+            <p>技术热点分散在 GitHub Trending、Hacker News、V2EX、掘金等多个平台，开发者难以高效获取有价值的技术资讯，信息获取效率低下。</p>
+          </div>
+          <div class="card card-3d deep-dive-solution" data-animate="fade-up" data-delay="200">
+            <h4>🎯 目标</h4>
+            <p>构建实时热点监控平台，实现自动采集 → 过滤 → 去重 → AI 分析 → 推送的完整链路，让开发者一站式掌握技术动态。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第3节：核心流程 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>核心 <span class="gradient-text">流程</span></h2>
+          <p>从数据采集到实时推送的完整处理链路</p>
+        </div>
+        <div class="flow-steps" data-animate="fade-up">
+          <div class="card card-3d flow-step">
+            <div class="flow-step-icon">📡</div>
+            <h4>多平台采集</h4>
+            <p>9 个平台策略模式并行采集</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="card card-3d flow-step">
+            <div class="flow-step-icon">🔍</div>
+            <h4>布隆过滤器去重</h4>
+            <p>双层布隆过滤器高效去重</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="card card-3d flow-step">
+            <div class="flow-step-icon">🤖</div>
+            <h4>AI 三维分析</h4>
+            <p>分类 + 摘要 + 情感分析</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="card card-3d flow-step">
+            <div class="flow-step-icon">🔥</div>
+            <h4>热度计算</h4>
+            <p>牛顿冷却定律动态评分</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="card card-3d flow-step">
+            <div class="flow-step-icon">🚀</div>
+            <h4>实时推送</h4>
+            <p>WebSocket + MCP 协议输出</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第4节：关键特性 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>关键 <span class="gradient-text">特性</span></h2>
+        </div>
+        <div class="features-grid">
+          <div class="card card-3d feature-card" data-animate="fade-up" data-delay="100">
+            <div class="feature-card-icon">🌐</div>
+            <h3>9 平台数据采集</h3>
+            <p>策略模式 + Spring DI，新增平台只需实现接口，零侵入扩展。覆盖 GitHub、Hacker News、V2EX、掘金、InfoQ 等主流技术社区。</p>
+          </div>
+          <div class="card card-3d feature-card" data-animate="fade-up" data-delay="200">
+            <div class="feature-card-icon">🧠</div>
+            <h3>AI 三维分析</h3>
+            <p>分类 Agent + 摘要 Agent + 情感 Agent 三路并行，Spring AI 编排多步推理，输出结构化分析结果。</p>
+          </div>
+          <div class="card card-3d feature-card" data-animate="fade-up" data-delay="300">
+            <div class="feature-card-icon">🛡️</div>
+            <h3>双层布隆过滤器</h3>
+            <p>Guava 本地布隆过滤器快速初筛 + Redis 持久化布隆过滤器跨节点共享，去重准确率 99.9%。</p>
+          </div>
+          <div class="card card-3d feature-card" data-animate="fade-up" data-delay="400">
+            <div class="feature-card-icon">🔗</div>
+            <h3>MCP 协议适配</h3>
+            <p>供 Trae / Cursor 等 AI IDE 直接调用，实现"对话即获取热点"的交互范式，无缝融入开发者工作流。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第5节：技术架构 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>技术 <span class="gradient-text">架构</span></h2>
+        </div>
+
+        <div class="tech-stack-group" data-animate="fade-up">
+          <h4>🛠 技术栈</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Spring Boot 3.2</span>
+            <span class="tech-tag">Spring AI</span>
+            <span class="tech-tag">Spring Data JPA + MySQL</span>
+            <span class="tech-tag">Redis 7.x</span>
+            <span class="tech-tag">RabbitMQ 3.12</span>
+            <span class="tech-tag">WebSocket STOMP</span>
+            <span class="tech-tag">Vue 3 + Vite</span>
+            <span class="tech-tag">Docker Compose</span>
+          </div>
+        </div>
+
+        <div data-animate="fade-up" data-delay="100">
+          <h4 style="margin-bottom: 16px; font-size: 0.95rem; color: var(--text-primary);">💡 选型理由</h4>
+          <div class="reason-list">
+            <div class="card card-3d reason-item">
+              <div class="reason-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <h4>Spring AI 原生 AI 支持</h4>
+                <p>统一抽象多种 LLM 接口，原生支持 Function Calling、Prompt 模板和结构化输出，减少适配成本。</p>
+              </div>
+            </div>
+            <div class="card card-3d reason-item">
+              <div class="reason-item-icon" style="background: rgba(236, 72, 153, 0.1); color: var(--accent-pink);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h4>RabbitMQ 异步解耦</h4>
+                <p>采集、分析、推送各阶段通过消息队列异步解耦，削峰填谷，保障系统高可用。</p>
+              </div>
+            </div>
+            <div class="card card-3d reason-item">
+              <div class="reason-item-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--accent-gold);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <div>
+                <h4>WebSocket 实时推送</h4>
+                <p>STOMP 协议实现浏览器端实时数据推送，用户无需刷新即可获取最新热点。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第6节：深度解析 - 双层布隆过滤器去重 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>深度解析 · <span class="gradient-text">双层布隆过滤器去重</span></h2>
+        </div>
+
+        <div class="card card-3d deep-dive-challenge" data-animate="fade-up">
+          <h4>⚠️ 挑战</h4>
+          <p>9 个平台数据大量重复，同一技术话题在 GitHub、Hacker News、掘金等平台同时出现。单机布隆过滤器无法跨节点共享状态，分布式环境下去重失效。</p>
+        </div>
+
+        <div class="card card-3d deep-dive-solution" data-animate="fade-up" data-delay="100">
+          <h4>✅ 方案</h4>
+          <p><strong>Guava 本地布隆过滤器</strong>（快速判断）+ <strong>Redis 持久化布隆过滤器</strong>（跨节点共享）。本地过滤器作为一级缓存快速拦截大部分重复，Redis 作为二级过滤器确保分布式一致性。</p>
+        </div>
+
+        <div class="code-block" data-animate="fade-up" data-delay="200">
+          <div class="code-block-header">
+            <span class="code-block-dot"></span>
+            <span class="code-block-dot"></span>
+            <span class="code-block-dot"></span>
+          </div>
+<pre><span class="keyword">public</span> <span class="type">boolean</span> <span class="method">isDuplicate</span>(<span class="type">String</span> content) {
+    <span class="type">long</span> hash = hashFunction.<span class="method">hashBytes</span>(content).<span class="method">asLong</span>();
+    <span class="keyword">if</span> (localBloomFilter.<span class="method">mightContain</span>(hash)) {
+        <span class="keyword">return</span> redisBloomFilter.<span class="method">contains</span>(key, hash);
+    }
+    localBloomFilter.<span class="method">put</span>(hash);
+    redisBloomFilter.<span class="method">add</span>(key, hash);
+    <span class="keyword">return</span> <span class="keyword">false</span>;
+}</pre>
+        </div>
+
+        <div data-animate="fade-up" data-delay="300" style="text-align: center; margin-top: 24px;">
+          <span class="result-badge result-badge-success">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            去重准确率 99.9%
+          </span>
+          <span class="result-badge result-badge-success">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            查询延迟 &lt; 1ms
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第7节：成果数据 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>成果 <span class="gradient-text">数据</span></h2>
+        </div>
+        <div class="stats-grid">
+          <div class="card card-3d stat-card" data-animate="fade-up" data-delay="100">
+            <div class="stat-card-value">9</div>
+            <div class="stat-card-label">平台覆盖</div>
+            <div class="stat-card-desc">GitHub / HN / V2EX / 掘金 等</div>
+          </div>
+          <div class="card card-3d stat-card" data-animate="fade-up" data-delay="200">
+            <div class="stat-card-value">8</div>
+            <div class="stat-card-label">技术分类</div>
+            <div class="stat-card-desc">AI / 前端 / 后端 / DevOps 等</div>
+          </div>
+          <div class="card card-3d stat-card" data-animate="fade-up" data-delay="300">
+            <div class="stat-card-value">100+</div>
+            <div class="stat-card-label">别名防幻觉</div>
+            <div class="stat-card-desc">AI 分类别名映射表</div>
+          </div>
+          <div class="card card-3d stat-card" data-animate="fade-up" data-delay="400">
+            <div class="stat-card-value">∞</div>
+            <div class="stat-card-label">牛顿冷却热度</div>
+            <div class="stat-card-desc">时间衰减动态评分算法</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第8节：反思与未来优化 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>反思与 <span class="gradient-text">未来优化</span></h2>
+        </div>
+        <div class="reflection-list">
+          <div class="card card-3d reflection-item" data-animate="fade-up" data-delay="100">
+            <div class="reflection-item-icon">📈</div>
+            <div>
+              <h4>增加更多平台数据源</h4>
+              <p>当前覆盖 9 个主流平台，后续可接入 Reddit、Stack Overflow、Twitter/X 等海外技术社区，进一步丰富数据维度。</p>
+            </div>
+          </div>
+          <div class="card card-3d reflection-item" data-animate="fade-up" data-delay="200">
+            <div class="reflection-item-icon">👤</div>
+            <div>
+              <h4>引入用户个性化推荐</h4>
+              <p>基于用户浏览历史和关注标签，实现千人千面的热点推荐，提升信息获取效率。</p>
+            </div>
+          </div>
+          <div class="card card-3d reflection-item" data-animate="fade-up" data-delay="300">
+            <div class="reflection-item-icon">💰</div>
+            <div>
+              <h4>优化 AI 分析的 Token 成本</h4>
+              <p>通过多模型路由（简单任务用小模型、复杂任务用大模型）和缓存策略，降低 LLM 调用的 Token 消耗与费用。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第9节：行动号召 + 联系方式 -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 data-animate="fade-up">对这个项目 <span class="gradient-text">感兴趣？</span></h2>
+        <p data-animate="fade-up" data-delay="100">欢迎 Star、Fork 或提出建议，也期待与你交流技术想法</p>
+        <div class="cta-buttons" data-animate="fade-up" data-delay="200">
+          <a href="https://github.com/Tuto-ctt/-Tuto-ctt-ai-hotspot-monitor" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            Star on GitHub
+          </a>
+          <a href="contact.html" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            联系我
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-text">&copy; 2026 Tuto. 用热爱构建每一行代码</p>
+        <div class="footer-links">
+          <a href="https://github.com/Tuto-ctt" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:3187909404@qq.com">邮箱</a>
+          <a href="contact.html">联系我</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll-animations.js"></script>
+  <script src="js/card-3d.js"></script>
+  <button class="back-to-top" aria-label="回到顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+</body>
+</html>

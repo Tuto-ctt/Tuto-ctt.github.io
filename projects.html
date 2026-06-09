@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目展示 - Tuto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-toggle.js"></script>
+</head>
+<body class="gradient-bg">
+  <canvas id="particles-canvas"></canvas>
+  <div class="cursor-glow"></div>
+
+  <div class="content-layer">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">Tuto</a>
+        <div class="nav-links">
+          <a href="index.html">首页</a>
+          <a href="about.html">关于我</a>
+          <a href="projects.html" class="active">项目展示</a>
+          <a href="contact.html">联系方式</a>
+          <button class="theme-toggle" aria-label="切换主题">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 项目展示 -->
+    <section class="section" style="padding-top: 120px;">
+      <div class="container">
+        <div class="section-header" data-animate="fade-up">
+          <h2>项目 <span class="gradient-text">展示</span></h2>
+          <p>我开发的各种 AI 应用和创意项目</p>
+        </div>
+
+        <!-- 筛选标签 -->
+        <div class="filter-tabs" data-animate="fade-up">
+          <button class="filter-tab active" data-filter="all">全部</button>
+          <button class="filter-tab" data-filter="ai">AI 应用</button>
+          <button class="filter-tab" data-filter="web">Web 工具</button>
+          <button class="filter-tab" data-filter="other">其他</button>
+        </div>
+
+        <!-- 项目卡片网格 -->
+        <div class="projects-grid">
+          <!-- 电商后台管理系统 -->
+          <div class="card card-3d project-card" data-category="web" data-animate="fade-up" data-delay="100">
+            <a href="project-mall-admin.html" class="project-card-link">
+              <div class="project-card-image" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); padding: 0; overflow: hidden;">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=e-commerce%20admin%20dashboard%20interface%2C%20modern%20clean%20UI%2C%20data%20charts%20and%20tables%2C%20blue%20and%20white%20color%20scheme%2C%20professional%20software%20screenshot&image_size=landscape_4_3" alt="电商后台管理系统" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+            </a>
+            <h3>电商后台管理系统</h3>
+            <p>为商城运营提供完整的用户、商品、订单管理及数据统计功能。Redis 缓存使接口 QPS 从 200 提升至 2000+，RabbitMQ 异步处理保障高可用。</p>
+            <div class="project-card-tags">
+              <span class="tag">Spring Boot</span>
+              <span class="tag">Redis</span>
+              <span class="tag">RabbitMQ</span>
+              <span class="tag">Docker</span>
+            </div>
+            <div class="project-card-links">
+              <a href="project-mall-admin.html" class="project-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                查看详情
+              </a>
+              <a href="https://github.com/Tuto-ctt/mall-admin" target="_blank" rel="noopener" class="project-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                源码
+              </a>
+            </div>
+          </div>
+
+          <!-- AI编程面试小助手 -->
+          <div class="card card-3d project-card" data-category="ai" data-animate="fade-up" data-delay="200">
+            <a href="project-ai-interview.html" class="project-card-link">
+              <div class="project-card-image" style="background: linear-gradient(135deg, #e0e7ff, #c7d2fe); padding: 0; overflow: hidden;">
+                <img src="assets/projects/ai-interview.png" alt="AI编程面试小助手" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+            </a>
+            <h3>AI 编程面试小助手</h3>
+            <p>基于 LangChain4j 的智能面试助手，支持 Function Calling 实时搜索、输入护栏安全检测、SSE 流式响应和多会话上下文管理。</p>
+            <div class="project-card-tags">
+              <span class="tag">LangChain4j</span>
+              <span class="tag">Spring WebFlux</span>
+              <span class="tag">通义千问</span>
+              <span class="tag">Vue 3</span>
+            </div>
+            <div class="project-card-links">
+              <a href="project-ai-interview.html" class="project-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                查看详情
+              </a>
+              <a href="https://github.com/Tuto-ctt/ai-cold-helper" target="_blank" rel="noopener" class="project-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                源码
+              </a>
+            </div>
+          </div>
+
+          <!-- AI热点监控 -->
+          <div class="card card-3d project-card" data-category="ai" data-animate="fade-up" data-delay="300">
+            <a href="project-ai-hotspot.html" class="project-card-link">
+              <div class="project-card-image" style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 0; overflow: hidden;">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=real-time%20hot%20topics%20monitoring%20dashboard%2C%20multiple%20data%20sources%2C%20trending%20charts%2C%20AI%20analysis%20panels%2C%20warm%20orange%20and%20gold%20colors%2C%20professional%20software%20screenshot&image_size=landscape_4_3" alt="AI热点监控" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+            </a>
+            <h3>AI Agent 实时热点监控</h3>
+            <p>9 平台技术热点实时采集与 AI 三维分析（分类/摘要/情感），双层布隆过滤器去重，牛顿冷却定律热度计算，MCP 协议适配 AI IDE。</p>
+            <div class="project-card-tags">
+              <span class="tag">Spring AI</span>
+              <span class="tag">RabbitMQ</span>
+              <span class="tag">WebSocket</span>
+              <span class="tag">MCP</span>
+            </div>
+            <div class="project-card-links">
+              <a href="project-ai-hotspot.html" class="project-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                查看详情
+              </a>
+              <a href="https://github.com/Tuto-ctt/-Tuto-ctt-ai-hotspot-monitor" target="_blank" rel="noopener" class="project-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                源码
+              </a>
+            </div>
+          </div>
+
+          <!-- 制造业AI知识助手 -->
+          <div class="card card-3d project-card" data-category="ai" data-animate="fade-up" data-delay="100">
+            <a href="project-manufacturing-ai.html" class="project-card-link">
+              <div class="project-card-image" style="background: linear-gradient(135deg, #d1fae5, #a7f3d0); padding: 0; overflow: hidden;">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=industrial%20AI%20knowledge%20assistant%20interface%2C%20manufacturing%20equipment%20QA%20system%2C%20RAG%20retrieval%20interface%2C%20green%20and%20teal%20colors%2C%20professional%20enterprise%20software&image_size=landscape_4_3" alt="制造业AI知识助手" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+            </a>
+            <h3>制造业 AI 知识助手</h3>
+            <p>工业设备知识问答系统，RAG 三级语义切分 + 混合检索 + Rerank 精排，ReAct Agent 多步工具调用，多模型路由降本 60%。实习项目。</p>
+            <div class="project-card-tags">
+              <span class="tag">RAG</span>
+              <span class="tag">ReAct Agent</span>
+              <span class="tag">PgVector</span>
+              <span class="tag">Spring AI</span>
+            </div>
+            <div class="project-card-links">
+              <a href="project-manufacturing-ai.html" class="project-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                查看详情
+              </a>
+              <span class="project-link" style="color: var(--text-light); cursor: default;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                实习项目（暂未开源）
+              </span>
+            </div>
+          </div>
+
+          <!-- TechCommunity -->
+          <div class="card card-3d project-card" data-category="web" data-animate="fade-up" data-delay="200">
+            <a href="project-techcommunity.html" class="project-card-link">
+              <div class="project-card-image" style="background: linear-gradient(135deg, #ede9fe, #ddd6fe); padding: 0; overflow: hidden;">
+                <img src="assets/projects/techcommunity-1.jpg" alt="TechCommunity" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+            </a>
+            <h3>TechCommunity 微服务社区</h3>
+            <p>企业级微服务架构技术社区平台，集成 AI 智能问答、内容审核、辅助创作，Spring Cloud Alibaba + 8 大微服务。</p>
+            <div class="project-card-tags">
+              <span class="tag">Spring Cloud</span>
+              <span class="tag">RocketMQ</span>
+              <span class="tag">Elasticsearch</span>
+              <span class="tag">Milvus</span>
+            </div>
+            <div class="project-card-links">
+              <a href="project-techcommunity.html" class="project-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                查看详情
+              </a>
+              <span class="project-link" style="color: var(--text-light); cursor: default;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                暂未开源
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-text">&copy; 2026 Tuto. 用热爱构建每一行代码</p>
+        <div class="footer-links">
+          <a href="https://github.com/Tuto-ctt" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:3187909404@qq.com">邮箱</a>
+          <a href="contact.html">联系我</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll-animations.js"></script>
+  <script src="js/card-3d.js"></script>
+  <script>
+    // 项目筛选功能
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // 更新活跃标签
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const filter = tab.dataset.filter;
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = '';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            requestAnimationFrame(() => {
+              card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+<button class="back-to-top" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+</body>
+</html>

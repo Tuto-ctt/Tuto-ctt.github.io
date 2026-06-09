@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 编程面试小助手 - Tuto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme-toggle.js"></script>
+  <style>
+    /* 项目详情页样式 */
+    .project-hero {
+      padding-top: 140px;
+      padding-bottom: 60px;
+      text-align: center;
+    }
+
+    .project-hero h1 {
+      margin-bottom: 16px;
+    }
+
+    .project-hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .project-hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* 节标题 */
+    .detail-section {
+      padding: 60px 0;
+    }
+
+    .detail-section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .detail-section-header h2 {
+      margin-bottom: 12px;
+    }
+
+    .detail-section-header p {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 流程卡片 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    .flow-step {
+      text-align: center;
+      padding: 28px 20px;
+      position: relative;
+    }
+
+    .flow-step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0 auto 16px;
+    }
+
+    .flow-step h4 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .flow-step p {
+      font-size: 0.85rem;
+    }
+
+    .flow-arrow {
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1.2rem;
+      z-index: 2;
+    }
+
+    /* 特性卡片 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      padding: 28px;
+    }
+
+    .feature-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+    }
+
+    .feature-card-screenshot {
+      width: 100%;
+      border-radius: var(--radius-md);
+      margin-top: 16px;
+      border: 1px solid var(--border-light);
+    }
+
+    /* 技术架构 */
+    .tech-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .tech-stack-card,
+    .tech-reason-card {
+      padding: 28px;
+    }
+
+    .tech-stack-card h3,
+    .tech-reason-card h3 {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tech-tag {
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: rgba(99, 102, 241, 0.08);
+      color: var(--accent);
+    }
+
+    .reason-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .reason-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .reason-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .reason-item p {
+      font-size: 0.9rem;
+    }
+
+    .reason-item strong {
+      color: var(--text-primary);
+    }
+
+    /* 深度解析 */
+    .deep-dive-card {
+      padding: 32px;
+    }
+
+    .deep-dive-card h3 {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    .challenge-box,
+    .solution-box,
+    .result-box {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .challenge-box {
+      background: rgba(239, 68, 68, 0.06);
+      border-left: 4px solid #ef4444;
+    }
+
+    .solution-box {
+      background: rgba(99, 102, 241, 0.06);
+      border-left: 4px solid var(--accent);
+    }
+
+    .result-box {
+      background: rgba(16, 185, 129, 0.06);
+      border-left: 4px solid #10b981;
+    }
+
+    .challenge-box h4,
+    .solution-box h4,
+    .result-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .challenge-box h4 { color: #ef4444; }
+    .solution-box h4 { color: var(--accent); }
+    .result-box h4 { color: #10b981; }
+
+    .challenge-box p,
+    .solution-box p,
+    .result-box p {
+      font-size: 0.9rem;
+    }
+
+    /* 代码块 */
+    .code-block {
+      background: #1e1e2e;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 16px 0;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-block code {
+      font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #cdd6f4;
+    }
+
+    .code-block .keyword { color: #cba6f7; }
+    .code-block .annotation { color: #f9e2af; }
+    .code-block .string { color: #a6e3a1; }
+    .code-block .type { color: #89b4fa; }
+    .code-block .comment { color: #6c7086; }
+
+    /* 数据卡片 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* 反思列表 */
+    .reflection-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .reflection-item {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .reflection-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .reflection-item h4 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .reflection-item p {
+      font-size: 0.85rem;
+    }
+
+    /* 行动号召 */
+    .cta-section {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .cta-section h2 {
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      max-width: 500px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .contact-item:hover {
+      color: var(--accent);
+    }
+
+    .contact-item svg {
+      flex-shrink: 0;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .flow-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .flow-arrow {
+        display: none;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tech-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .reflection-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .flow-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="gradient-bg">
+  <canvas id="particles-canvas"></canvas>
+  <div class="cursor-glow"></div>
+
+  <div class="content-layer">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">Tuto</a>
+        <div class="nav-links">
+          <a href="index.html">首页</a>
+          <a href="about.html">关于我</a>
+          <a href="projects.html" class="active">项目展示</a>
+          <a href="contact.html">联系方式</a>
+          <button class="theme-toggle" aria-label="切换主题">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 第1节：标题 + 简介 + 按钮 -->
+    <section class="project-hero" data-animate="fade-up">
+      <div class="container">
+        <h1>AI <span class="gradient-text">编程面试小助手</span></h1>
+        <p class="project-hero-subtitle">基于 LangChain4j 的智能面试助手，支持 Function Calling、输入护栏、SSE 流式响应</p>
+        <div class="project-hero-buttons">
+          <a href="https://github.com/Tuto-ctt/ai-cold-helper" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub 源码
+          </a>
+          <a href="projects.html" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            返回项目列表
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第2节：项目背景与目标 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>项目<span class="gradient-text">背景与目标</span></h2>
+        </div>
+        <div class="tech-layout">
+          <div class="card tech-stack-card">
+            <h3>📋 项目背景</h3>
+            <p>编程面试准备困难，面试题分散在各个平台，缺乏系统化的整理和智能化的面试辅导工具。传统搜索方式效率低，无法针对个人薄弱点进行针对性练习。</p>
+          </div>
+          <div class="card tech-reason-card">
+            <h3>🎯 项目目标</h3>
+            <p>构建 AI 驱动的编程面试助手，提供智能对话、面试题搜索、流式响应等能力，让面试准备更高效、更智能、更有针对性。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第3节：核心流程 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>核心<span class="gradient-text">流程</span></h2>
+          <p>从用户提问到 AI 响应的完整链路</p>
+        </div>
+        <div class="flow-steps">
+          <div class="card flow-step">
+            <div class="flow-step-number">1</div>
+            <h4>用户提问</h4>
+            <p>用户输入面试相关问题</p>
+            <span class="flow-arrow">→</span>
+          </div>
+          <div class="card flow-step">
+            <div class="flow-step-number">2</div>
+            <h4>AI 意图识别</h4>
+            <p>AI 分析用户意图与需求</p>
+            <span class="flow-arrow">→</span>
+          </div>
+          <div class="card flow-step">
+            <div class="flow-step-number">3</div>
+            <h4>Function Calling</h4>
+            <p>自动调用工具获取实时数据</p>
+            <span class="flow-arrow">→</span>
+          </div>
+          <div class="card flow-step">
+            <div class="flow-step-number">4</div>
+            <h4>流式响应输出</h4>
+            <p>SSE 实时推送 AI 回复</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第4节：关键特性 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>关键<span class="gradient-text">特性</span></h2>
+          <p>四大核心技术亮点</p>
+        </div>
+        <div class="features-grid">
+          <div class="card feature-card">
+            <div class="feature-card-icon">⚡</div>
+            <h3>声明式 AI 服务</h3>
+            <p>使用 LangChain4j AiServices 注解定义 AI 服务接口，声明式编程大幅简化 AI 集成代码，无需手动管理对话上下文和模型调用。</p>
+            <img src="assets/projects/ai-interview.png" alt="AI 面试助手截图" class="feature-card-screenshot">
+          </div>
+          <div class="card feature-card">
+            <div class="feature-card-icon">🔧</div>
+            <h3>Function Calling</h3>
+            <p>AI 自动判断何时调用工具获取实时数据，无需硬编码触发逻辑。通过 @Tool 注解声明工具，AI 自主决策调用时机和参数。</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-card-icon">🛡️</div>
+            <h3>输入护栏</h3>
+            <p>请求到达 AI 模型前进行安全检测，过滤恶意输入和敏感内容，保障系统安全稳定运行，防止 Prompt 注入等攻击。</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-card-icon">🌊</div>
+            <h3>SSE 流式响应</h3>
+            <p>基于 Spring WebFlux 实现 SSE（Server-Sent Events）实时流式输出，用户无需等待完整响应，逐字呈现 AI 回复，体验更流畅。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第5节：技术架构 + 选型理由 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>技术架构与<span class="gradient-text">选型理由</span></h2>
+        </div>
+        <div class="tech-layout">
+          <div class="card tech-stack-card">
+            <h3>🛠️ 技术栈</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">Spring Boot 4.0.1</span>
+              <span class="tech-tag">LangChain4j 1.1.0-beta7</span>
+              <span class="tech-tag">通义千问 (DashScope qwen-plus)</span>
+              <span class="tech-tag">Spring WebFlux</span>
+              <span class="tech-tag">Vue 3</span>
+              <span class="tech-tag">Jsoup</span>
+            </div>
+          </div>
+          <div class="card tech-reason-card">
+            <h3>💡 选型理由</h3>
+            <div class="reason-item">
+              <div class="reason-bullet"></div>
+              <p><strong>LangChain4j</strong> — 声明式 AI 开发简洁，注解驱动大幅降低集成复杂度</p>
+            </div>
+            <div class="reason-item">
+              <div class="reason-bullet"></div>
+              <p><strong>WebFlux</strong> — 天然支持 SSE 流式响应，响应式编程模型契合实时场景</p>
+            </div>
+            <div class="reason-item">
+              <div class="reason-bullet"></div>
+              <p><strong>通义千问</strong> — 性价比高，中文能力强，适合国内开发场景</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第6节：深度解析 - Function Calling 实现 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>深度解析 — <span class="gradient-text">Function Calling</span></h2>
+        </div>
+        <div class="card deep-dive-card">
+          <div class="challenge-box">
+            <h4>🔴 挑战</h4>
+            <p>AI 需要实时获取面试题数据，但模型本身不具备联网能力，无法直接查询数据库或调用外部 API。</p>
+          </div>
+          <div class="solution-box">
+            <h4>🔵 方案</h4>
+            <p>使用 LangChain4j 的 @Tool 注解定义工具方法，AI 自动判断何时调用，无需硬编码触发逻辑。</p>
+          </div>
+          <div class="code-block">
+            <code><span class="annotation">@Tool</span>(<span class="string">"搜索面试题"</span>)<br><span class="keyword">public</span> <span class="type">String</span> <span class="type">searchQuestions</span>(<span class="type">String</span> keyword) {<br>&nbsp;&nbsp;<span class="type">List</span>&lt;<span class="type">Question</span>&gt; results = questionService.search(keyword);<br>&nbsp;&nbsp;<span class="keyword">return</span> formatResults(results);<br>}</code>
+          </div>
+          <div class="result-box">
+            <h4>🟢 结果</h4>
+            <p>AI 可自动搜索并返回精准面试题，用户提问后 AI 智能判断是否需要调用搜索工具，实现无缝的数据获取体验。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第7节：成果数据 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>成果<span class="gradient-text">数据</span></h2>
+        </div>
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-value">∞</div>
+            <div class="stat-label">支持多轮对话</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value">ms</div>
+            <div class="stat-label">毫秒级流式响应</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value">Auto</div>
+            <div class="stat-label">自动工具调用</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value">Multi</div>
+            <div class="stat-label">多会话上下文管理</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第8节：反思与未来优化 -->
+    <section class="detail-section" data-animate="fade-up">
+      <div class="container">
+        <div class="detail-section-header">
+          <h2>反思与<span class="gradient-text">未来优化</span></h2>
+        </div>
+        <div class="reflection-list">
+          <div class="card reflection-item">
+            <div class="reflection-icon">🎙️</div>
+            <h4>语音面试模拟</h4>
+            <p>增加语音交互功能，模拟真实面试场景，支持语音提问与回答</p>
+          </div>
+          <div class="card reflection-item">
+            <div class="reflection-icon">📚</div>
+            <h4>RAG 增强检索</h4>
+            <p>引入 RAG 技术增强知识检索能力，提供更精准、更全面的面试题解析</p>
+          </div>
+          <div class="card reflection-item">
+            <div class="reflection-icon">🔄</div>
+            <h4>多模型切换</h4>
+            <p>支持更多 AI 模型切换，让用户根据需求选择不同模型和响应风格</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第9节：行动号召 + 联系方式 -->
+    <section class="cta-section" data-animate="fade-up">
+      <div class="container">
+        <h2>感兴趣？<span class="gradient-text">来看看吧</span></h2>
+        <p>欢迎查看源码，也期待你的 Star 和反馈</p>
+        <div class="cta-buttons">
+          <a href="https://github.com/Tuto-ctt/ai-cold-helper" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub 源码
+          </a>
+        </div>
+        <div class="contact-row">
+          <a href="https://github.com/Tuto-ctt" target="_blank" rel="noopener" class="contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub: Tuto-ctt
+          </a>
+          <a href="mailto:3187909404@qq.com" class="contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            邮箱: 3187909404@qq.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-text">&copy; 2026 Tuto. 用热爱构建每一行代码</p>
+        <div class="footer-links">
+          <a href="https://github.com/Tuto-ctt" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:3187909404@qq.com">邮箱</a>
+          <a href="contact.html">联系我</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/scroll-animations.js"></script>
+  <script src="js/card-3d.js"></script>
+<button class="back-to-top" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+</body>
+</html>
